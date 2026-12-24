@@ -60,28 +60,6 @@ jobs:
         with:
           distribution: "temurin"
           java-version: "17"
-          - name: Install dependencies
-        run: flutter pub get
-
-      - name: Patch flutter_blue_plus android build.gradle
-        run: |
-          python3 - <<'EOF'
-          import glob, re
-
-          for path in glob.glob("/home/runner/.pub-cache/hosted/pub.dev/flutter_blue_plus_android-*/android/build.gradle"):
-              text = open(path, encoding="utf-8").read()
-              if "ext.flutter =" not in text:
-                  guard = (
-                      "if (!rootProject.ext.has('flutter')) {\n"
-                      "    rootProject.ext.flutter = [compileSdkVersion: 35, targetSdkVersion: 35, minSdkVersion: 21, ndkVersion: '25.1.8937393']\n"
-                      "}\n"
-                  )
-                  text = guard + text
-              text = re.sub(r"compileSdkVersion\s+flutter\.compileSdkVersion", "compileSdkVersion 35", text)
-              text = re.sub(r"targetSdkVersion\s+flutter\.targetSdkVersion", "targetSdkVersion 35", text)
-              open(path, "w", encoding="utf-8").write(text)
-              print("Patched:", path)
-          EOF
 
       - name: Build release APK
         run: flutter build apk --release
