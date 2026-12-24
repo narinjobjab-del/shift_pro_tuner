@@ -103,7 +103,7 @@ jobs:
               print("Patched:", path)
           EOF
 
-- name: Install Android SDK 35 and Build-Tools
+      - name: Install Android SDK 35 and Build-Tools
         run: |
           yes | sdkmanager --licenses >/dev/null 2>&1 || true
           sdkmanager --install "platforms;android-35" "build-tools;35.0.0" "platform-tools"
