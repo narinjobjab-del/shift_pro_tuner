@@ -79,7 +79,7 @@ class _ShiftProTuneScreenState extends State<ShiftProTuneScreen> {
   Color _getHeatmapColor(int val) {
     final t = ((val - 70) / 250).clamp(0.0, 1.0);
     return Color.lerp(const Color(0xFF1B5E20), const Color(0xFFD32F2F), t)!
-        .withValues(alpha: 0.45);
+        .withOpacity(0.45);
   }
 
   double get _targetAfr {
