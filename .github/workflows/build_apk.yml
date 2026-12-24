@@ -28,9 +28,29 @@ jobs:
         run: |
           sed -i 's/gradle-[0-9.]*-all.zip/gradle-8.7-all.zip/' android/gradle/wrapper/gradle-wrapper.properties
 
+      - name: Ensure compileSdk and targetSdk 35
+        run: |
+          if [ -f android/app/build.gradle.kts ]; then
+            sed -i 's/compileSdk = .*/compileSdk = 35/' android/app/build.gradle.kts
+            sed -i 's/targetSdk = .*/targetSdk = 35/' android/app/build.gradle.kts
+          elif [ -f android/app/build.gradle ]; then
+            sed -i 's/compileSdkVersion .*/compileSdkVersion 35/' android/app/build.gradle
+            sed -i 's/targetSdkVersion .*/targetSdkVersion 35/' android/app/build.gradle
+          fi
+
       - name: Add Bluetooth permissions
         run: |
-          sed -i 's/<application/<uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" \/>\n    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" \/>\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" \/>\n    <application/' android/app/src/main/AndroidManifest.xml
+          python3 -c '
+          p = "android/app/src/main/AndroidManifest.xml"
+          s = open(p).read()
+          perms = """    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+"""
+          if "BLUETOOTH_SCAN" not in s:
+              s = s.replace("<application", perms + "    <application", 1)
+              open(p, "w").write(s)
+          '
 
       - name: Install dependencies
         run: flutter pub get
