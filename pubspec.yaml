@@ -1,0 +1,15 @@
+name: shift_pro_tuner
+description: Shift Pro ECU Tuner App
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_blue_plus: ^1.32.0
+
+flutter:
+  uses-material-design: true
