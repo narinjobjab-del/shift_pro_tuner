@@ -40,17 +40,18 @@ jobs:
 
       - name: Add Bluetooth permissions
         run: |
-          python3 -c '
+          python3 - <<'EOF'
           p = "android/app/src/main/AndroidManifest.xml"
           s = open(p).read()
-          perms = """    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
-    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
-    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
-"""
+          perms = (
+              '    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />\n'
+              '    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />\n'
+              '    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n'
+          )
           if "BLUETOOTH_SCAN" not in s:
               s = s.replace("<application", perms + "    <application", 1)
               open(p, "w").write(s)
-          '
+          EOF
 
       - name: Install dependencies
         run: flutter pub get
